@@ -38,10 +38,20 @@ Convert Euler angles to a car's orientation matrix:
     orientation = euler_rotation(vec3(pitch, yaw, roll))
 
 Using the orientation matrix to find the world coordinates of a location
-250 units in front of the car, and 60 units to the left:
+given in terms of how it is in front, to the left, and above:
 
-    world_pos = car_pos + dot(orientation, vec3(250.0, 60.0, 0.0))
+    offset_local = vec3(
+      150.0, # how far in front of the car
+      60.0,  # how far to the left of the car
+      300.0  # how far above the car
+    )
+
+    world_pos = car_pos + dot(orientation, offset_local)
 
 Using the orientation matrix to find the local coordinates of a world location
 
-    local_pos = dot(world_pos - car_pos, orientation)   
+    offset_local = dot(world_pos - car_pos, orientation)
+
+    # world_pos is offset_local[0] units in front of the car
+    # world_pos is offset_local[1] units to the left of the car
+    # world_pos is offset_local[2] units above of the car
