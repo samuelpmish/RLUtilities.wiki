@@ -27,3 +27,21 @@ normalize() returns a unit vector in the same direction as its argument:
 
     print(norm(w))
     # 1.0
+
+
+
+Convert Euler angles to a car's orientation matrix:
+    
+    from Utilities.LinearAlgebra import vec3, mat3, euler_rotation
+
+    # get pitch, yaw, roll from gametick packet (in radians)
+    orientation = euler_rotation(vec3(pitch, yaw, roll))
+
+Using the orientation matrix to find the world coordinates of a location
+250 units in front of the car, and 60 units to the left:
+
+    world_pos = car_pos + dot(orientation, vec3(250.0, 60.0, 0.0))
+
+Using the orientation matrix to find the local coordinates of a world location
+
+    local_pos = dot(world_pos - car_pos, orientation)   
