@@ -10,13 +10,13 @@ The Linear Algebra module provides the tools for doing basic matrix and vector a
 
 norm() returns the Euclidean length of a vector:
 
-    from Utilities.LinearAlgebra import vec3, norm, normalize
+    from Utilities.LinearAlgebra import vec3, norm
     print(norm(vec3(3, 0, 4)))
     # 5
 
 normalize() returns a unit vector in the same direction as its argument:
 
-    from Utilities.LinearAlgebra import vec3, norm
+    from Utilities.LinearAlgebra import vec3, norm, normalize
     v = vec3(5, 12, 0)
     print(norm(v))
     # 13
