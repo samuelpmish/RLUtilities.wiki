@@ -14,7 +14,7 @@ norm() returns the Euclidean length of a vector:
     print(norm(vec3(3, 0, 4)))
     # 5
 
-normalize() returns a unit vector in the same direction as its argument:
+normalize() returns the unit vector in the same direction as its argument:
 
     from Utilities.LinearAlgebra import vec3, norm, normalize
     v = vec3(5, 12, 0)
