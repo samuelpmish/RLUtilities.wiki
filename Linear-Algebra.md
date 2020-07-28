@@ -2,12 +2,11 @@ The `linear_algebra` module provides the tools for doing basic matrix and vector
 
 
 ## Vector classes `vec2` & `vec3`
-```python
->>> from rlutilities.linear_algebra import vec2, vec3
-```
+In Rocket League botmaking, vectors are usually used to represent a position (coordinates) or some kind of displacement (velocities, offsets). Values like `ball.position`, `ball.velocity`, `car.position`, etc. are all vectors. Rocket League is a 3D game so usually you want to use `vec3`, but sometimes you don't care about the height part, so it's useful to have a `vec2`.
 
 Instantiate vectors like this:
 ```python
+>>> from rlutilities.linear_algebra import vec2, vec3
 >>> a = vec2(1, 2)
 >>> b = vec3(3, 4, 5)
 ```
@@ -30,8 +29,11 @@ To convert a `vec2` to `vec3` or vice versa:
 ```python
 >>> a = vec3(1, 2, 3)
 >>> b = vec2(a)
+>>> c = vec3(b)
+>>> print(c[0], c[1], c[2])
+1.0 2.0 0.0
 ```
-> Note: When converting a `vec2` to `vec3`, the added third element is set to `0`
+> Notice that when converting a `vec2` to `vec3`, the added third element defaults to `0`
 
 
 ### Arithmetic operations
@@ -54,7 +56,7 @@ Example:
 >>> b = vec3(3, 1, -1)
 >>> c = a + 2.5 * b
 >>> print(c[0], c[1], c[2]) 
-7.5, 3.5, -0.5
+7.5 3.5 -0.5
 ```
 > Note: Operations on different vector types (for example adding `vec2` and `vec3`) isn't supported in python. You need to explicitly convert first.
 
@@ -81,7 +83,7 @@ distance = norm(car.position - ball.position)
 >>> v = vec3(5, 12, 0)
 >>> w = normalize(v)
 >>> print(w[0], w[1], w[2])
-0.384615, 0.923077, 0.0
+0.384615 0.923077 0.0
 >>> norm(w)
 1.0
 ```
@@ -98,11 +100,6 @@ distance = norm(car.position - ball.position)
 ```
 
 ## Matrix classes `mat2` & `mat3` and orientation
-
-```python
->>> from rlutilities.linear_algebra import mat2, mat3
-```
-
 In RLUtilities, matrices are usually used to represent a car's orientation. You can simply get an existing car's orientation by `car.orientation`.
 
 ### Creating an orientation matrix
@@ -139,6 +136,7 @@ You might need to create a custom orientation matrix, for example as a target fo
 ### More on matrices
 Creating specific matrices, getting and setting elements:
 ```python
+>>> from rlutilities.linear_algebra import mat2, mat3
 >>> a = mat2(1, 2,
 ...          3, 4)
 >>> b = mat3(1, 0, 0,
